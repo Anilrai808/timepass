@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy - 100% Same Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3273dc;
+            --bg: #f8fbff;
+            --text: #2d3436;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; color: var(--primary); font-size: 22px; font-weight: 800; }
+        .nav-links a { text-decoration: none; color: #636e72; margin: 0 15px; font-weight: 500; font-size: 14px; }
+        .btn-signup { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+        /* Hero Section */
+        .hero { display: flex; align-items: center; justify-content: space-between; margin-bottom: 50px; }
+        .hero-text h1 { font-size: 42px; line-height: 1.2; margin-bottom: 10px; }
+        .hero-text span { color: var(--primary); }
+        .hero-text p { color: #636e72; margin-bottom: 25px; }
+        .hero-btns { display: flex; gap: 15px; }
+        .btn-get { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; }
+        .btn-demo { background: white; border: 1px solid #ddd; padding: 12px 25px; border-radius: 8px; }
+        .hero-img img { width: 450px; }
+
+        /* Feature Cards */
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+        .f-card { background: white; padding: 15px; border-radius: 15px; text-align: center; box-shadow: var(--card-shadow); border: 1px solid #f0f0f0; }
+        .f-card img { width: 40px; margin-bottom: 10px; }
+        .f-card span { font-size: 13px; font-weight: 600; }
+
+        /* Auth Forms */
+        .auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: var(--card-shadow); }
+        .card h3 { margin-top: 0; font-size: 18px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #eee; border-radius: 8px; box-sizing: border-box; background: #fafafa; }
+        .auth-footer { display: flex; justify-content: space-between; font-size: 12px; margin: 10px 0; }
+        .btn-full { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 700; margin-top: 10px; cursor: pointer; }
+
+        /* Subjects & Study Group */
+        .mid-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .subject-container { display: flex; gap: 15px; margin-top: 15px; }
+        .sub-tile { flex: 1; padding: 20px; border-radius: 15px; text-align: center; color: white; font-weight: 600; }
+        .math { background: #3273dc; }
+        .physics { background: #5d9cec; }
+        .chem { background: #ff8a65; }
+        .add-sub { background: #f0f7ff; color: #3273dc; border: 2px dashed #3273dc; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        /* AI Buddy */
+        .ai-buddy-card { background: linear-gradient(90deg, #eef7ff 0%, #ffffff 100%); padding: 30px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; position: relative; }
+        .ai-content { width: 60%; }
+        .ai-input { display: flex; background: white; padding: 5px; border-radius: 10px; border: 1px solid #eee; margin: 15px 0; }
+        .ai-input input { border: none; background: none; margin: 0; }
+        .ai-btns button { background: white; border: 1px solid #ddd; padding: 8px 15px; border-radius: 20px; font-size: 12px; margin-right: 5px; cursor: pointer; }
+        .ai-img img { width: 200px; }
+
+        /* Bottom Grid */
+        .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; text-align: center; font-size: 12px; }
+        .day { padding: 10px; border-radius: 5px; }
+        .active-day { background: var(--primary); color: white; }
+        .event-day { background: #eef7ff; color: var(--primary); font-weight: bold; }
+
+        .badges { display: flex; justify-content: space-around; margin-top: 20px; }
+        .badge { text-align: center; font-size: 11px; font-weight: 600; }
+        .badge img { width: 60px; display: block; margin-bottom: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fas fa-book-open"></i> StudyBuddy</div>
+        <div class="nav-links">
+            <a href="#">Home</a><a href="#">Features</a><a href="#">Courses</a><a href="#">Community</a><a href="#">Login</a>
+            <button class="btn-signup">Sign Up</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Study Smarter, <br><span>Together.</span></h1>
+                <p>Notes, tasks, AI help, and friends—all in one place.</p>
+                <div class="hero-btns">
+                    <button class="btn-get">Get Started</button>
+                    <button class="btn-demo"><i class="fas fa-play"></i> Watch Demo</button>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="https://img.freepik.com/free-vector/students-watching-webinar-computer-studying-online_74855-15522.jpg" alt="Hero">
+            </div>
+        </section>
+
+        <div class="features-grid">
+            <div class="f-card"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991108.png" alt="1"> <br><span>Smart Notes</span></div>
+            <div class="f-card"><img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="2"> <br><span>Study Groups</span></div>
+            <div class="f-card"><img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="3"> <br><span>AI Study Assistant</span></div>
+            <div class="f-card"><img src="https://cdn-icons-png.flaticon.com/512/3652/3652191.png" alt="4"> <br><span>Planner & Reminders</span></div>
+        </div>
+
+        <div class="auth-grid">
+            <div class="card">
+                <h3>Login</h3>
+                <label style="font-size: 12px; font-weight: 600;">Email or Username</label>
+                <input type="text" placeholder="Enter your email">
+                <label style="font-size: 12px; font-weight: 600;">Password</label>
+                <input type="password" placeholder="••••••••">
+                <div class="auth-footer">
+                    <label><input type="checkbox" style="width: auto;"> Remember Me</label>
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
+                </div>
+                <button class="btn-full">Login</button>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button style="flex:1; padding: 10px; border: 1px dashed #ddd; background: #fff; border-radius: 8px;"><i class="fas fa-plus"></i> Add Note</button>
+                    <button style="flex:1; padding: 10px; border: 1px dashed #ddd; background: #fff; border-radius: 8px;"><i class="fas fa-check"></i> Add Task</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Sign Up</h3>
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Password">
+                <div style="display: flex; gap: 15px; margin: 10px 0; font-size: 13px;">
+                    Role: <label><input type="radio" name="r" checked style="width: auto;"> Student</label>
+                    <label><input type="radio" name="r" style="width: auto;"> Teacher</label>
+                </div>
+                <button class="btn-full">Sign Up</button>
+            </div>
+        </div>
+
+        <div class="mid-grid">
+            <div class="card">
+                <h3>My Subjects</h3>
+                <div class="subject-container">
+                    <div class="sub-tile math"><i class="fas fa-graduation-cap"></i><br>Mathematics</div>
+                    <div class="sub-tile physics"><i class="fas fa-atom"></i><br>Physics</div>
+                    <div class="sub-tile chem"><i class="fas fa-flask"></i><br>Chemistry</div>
+                    <div class="sub-tile add-sub"><i class="fas fa-plus"></i><br>Add Subject</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Study Group</h3>
+                <p style="font-size: 13px; color: #3273dc; font-weight: 700;">Project Team Alpha</p>
+                <div style="display: flex; margin-top: 15px;">
+                    <img src="https://i.pravatar.cc/40?u=1" style="border-radius: 50%; border: 2px solid white;">
+                    <img src="https://i.pravatar.cc/40?u=2" style="border-radius: 50%; border: 2px solid white; margin-left: -10px;">
+                    <img src="https://i.pravatar.cc/40?u=3" style="border-radius: 50%; border: 2px solid white; margin-left: -10px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-buddy-card">
+            <div class="ai-content">
+                <h3>🤖 AI Study Buddy</h3>
+                <div class="ai-input">
+                    <input type="text" placeholder="How can I assist you today?" style="width: 100%;">
+                    <button style="background: var(--primary); border: none; color: white; padding: 5px 15px; border-radius: 8px;"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="ai-btns">
+                    <button>Explain topic</button><button>Make short notes</button><button>Quiz me</button>
+                </div>
+            </div>
+            
+
+        <div class="bottom-grid">
+            <div class="card">
+                <div class="calendar-header">
+                    <h3>Study Planner</h3>
+                    <div style="font-size: 13px;">April 2022 <i class="fas fa-chevron-right"></i></div>
+                </div>
+                <div class="cal-grid">
+                    <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                    <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div>
+                    <div class="day event-day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day active-day">14</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Achievements</h3>
+                <p style="font-size: 12px; color: #636e72;">Daily Streak: <span style="color: #ff9800; font-weight: 800;">5 Days</span></p>
+                <div class="badges">
+                    <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">Note Master</div>
+                    <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/10433/10433048.png">Consistency</div>
+                    <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/179/179249.png">Team Player</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
